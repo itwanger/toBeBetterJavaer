@@ -1,7 +1,7 @@
 ---
-title: 用了 ToDesk 这个神级远程，我彻底解放双手了
+title: 手机遥控 WorkBuddy，丝滑。
 shortTitle: ToDesk 远程操控 AI Agent 实战
-description: 深度拆解 ToDesk 在 AI Coding 与终端 Agent 场景下的高阶远程工作流，对比 SSH、Agent 自带 Remote Control 与全桌面远控的边界，覆盖远程终端、移动端快捷键、小窗盯进度、同账号免密与二次验证、ZeroSync 低延迟传输、ZSTD 碎文件压缩、麦克风映射及版本选型。
+description: 深度拆解 ToDesk 在 AI Coding 与终端 Agent 场景下的高阶远程工作流，对比 SSH、Agent 自带 Remote Control 与全桌面远控的边界，覆盖远程终端、移动端快捷键、小窗盯进度、同账号免密与二次验证、ZeroSync 低延迟传输、ZSTD 碎文件压缩、终端语音输入及版本选型。
 keywords:
   - ToDesk
   - 远程控制
@@ -18,9 +18,13 @@ author: 沉默王二
 date: 2026-11-26
 ---
 
+标题 2：ToDesk 这个终端神器，让我可以在手机上无痛遥控 Gemini 桌面端
+
+
+
 大家好，我是二哥呀。
 
-我一直想找这么一款软件，通过它，我可以用手机遥控我的电脑，操作我电脑上的任意一款软件，比如说 Antigravity，比如说 Codex，再比如说 DeepSeek Harness。
+我一直想找这么一款软件，通过它，我可以用手机遥控我的电脑，操作我电脑上的任意一款软件，比如说 Gemini 桌面端（或者叫 Antigravity，简称 agy 或者反重力），比如说 Codex，再比如说 DeepSeek Harness。
 
 终于。
 
@@ -36,11 +40,11 @@ date: 2026-11-26
 
 这是手机端。
 
-![](https://cdn.paicoding.com/stutymore/todesk-antigravity-02-phone-author-view-redacted-20261126193923-50dabb82.png)
+![](https://cdn.paicoding.com/stutymore/todesk-antigravity-review-20261201162848.png)
 
 这是电脑端。
 
-![同一桌面在 Mac 上的原生画面，右下角显示小米的连接](https://cdn.paicoding.com/stutymore/todesk-antigravity-03-desktop-session-redacted-20261126193924-149b9a58.png)
+![](https://cdn.paicoding.com/stutymore/todesk-antigravity-03-desktop-session-redacted-20261126193924-149b9a58.png)
 
 不仅如此，如果我授权了声音、键鼠、文件、摄像头等权限，相当于我可以无痛在手机上掌控全局。
 
@@ -50,7 +54,7 @@ date: 2026-11-26
 
 >ToDesk 右下角保留远控工具栏，屏幕里是 Mac 上的 Antigravity 和第四章预览
 
-![小米横屏实拍](https://cdn.paicoding.com/stutymore/todesk-antigravity-21-phone-remote-workspace-20261126185844-a11bf4ec.jpg)
+![](https://cdn.paicoding.com/stutymore/todesk-antigravity-21-phone-remote-workspace-20261126185844-a11bf4ec.jpg)
 
 这真的，舒服啊。
 
@@ -94,17 +98,28 @@ Agent 跑着跑着，可能会停下来等你确认权限，可能会遇到报�
 
 ### 原生远程终端
 
-如果只想进 Windows 电脑跑几条 Git 命令、看 Docker 日志、重启构建脚本，或者操作终端里的 Agent，加载完整的图形桌面很费流量。
+Windows、macOS 和 Linux 都可以作为远程终端的被控端。把两端的 ToDesk 更新后，在手机的设备列表里选中开发机，点「终端」，就能进命令行。主力机是 Mac 或 Linux，也可以从这里操作 Claude Code、Codex CLI，看测试输出，接着给下一条指令。
 
-把 ToDesk 的主控端和被控端都升级到 `v5.3.0.0` 及以上版本后，在设备列表里选中目标主机，侧边功能栏里会多出一个终端入口。点开后不传输图形画面，直接通过纯文本通道打开命令行界面。
+![](https://cdn.paicoding.com/stutymore/todesk-phone-terminal-steps-redacted-20261201134930-31a5b59b.png)
 
-这个终端支持按需新建和切换多种环境，包括 Windows 自带的 `PowerShell` 和 `CMD`，也支持 `Git Bash` 与 `WSL`。在弱网环境下敲命令、看实时滚动的构建输出，比传输整屏画面流畅得多。
+我拿手机连上 MacBook Pro 的远程终端，连上我的 Antigravity CLI：
+
+```bash
+cd ~/Documents/GitHub/agent-llm-case
+agy --dangerously-skip-permissions
+```
+
+给它发了一句提示词，「画一只骑单车的鹈鹕，存为 agy-pelican.svg。」
+
+![](https://cdn.paicoding.com/stutymore/todesk-antigravity-12a-xiaomi-agy-terminal-20261201133357-eb40c62b.png)
+
+很快就搞定了。
+
+![](https://cdn.paicoding.com/stutymore/todesk-12d-agy-pelican-cycling-20261201134713-0a993b7b.gif)
+
+如果连的是 Windows 电脑，下面这张图里的「新建终端」菜单还可以选系统自带的 `PowerShell` 或 `CMD`。电脑上装了 `Git Bash`、`WSL`，也可以切过去用。
 
 ![](https://cdn.paicoding.com/stutymore/todesk-antigravity-12-windows-terminals-20261126185436-7ff971d9.png)
-
-需要说明的是，原生远程终端的被控端目前仅支持 Windows，macOS 和 Linux 主机还没有这个独立入口。
-
-如果你的主力开发机是 Mac 或 Linux，就走下面这套完整桌面通道，照样能操作终端里的 Claude Code、Codex CLI 和桌面端的 Antigravity。
 
 ### 完整桌面与自定义快捷键
 
@@ -114,19 +129,27 @@ Agent 跑着跑着，可能会停下来等你确认权限，可能会遇到报�
 
 在手机端远程控制窗口的右下角展开工具栏，点开键鼠菜单里的显示快捷键，就能把常用组合键固定在屏幕底部。
 
-![点底部“键鼠”，打开“显示快捷键”](https://cdn.paicoding.com/stutymore/todesk-antigravity-22-phone-show-shortcuts-20261126185844-37a5b443.png)
+![](https://cdn.paicoding.com/stutymore/todesk-antigravity-22-phone-show-shortcuts-20261126185844-37a5b443.png)
 
 在客户端的快捷键设置里，还可以按 Windows、macOS 和 Linux 三套系统分别添加常用组合键，比如终止终端进程的 `Ctrl + C`、粘贴指令或者呼出任务管理器，拖动右侧的三条横线还能调整它们的顺序。
 
 ![](https://cdn.paicoding.com/stutymore/todesk-antigravity-23-phone-custom-shortcut-20261126185844-4c283dad.png)
 
-要给 Antigravity 或终端 Agent 发一大段修改要求时，可以拿虚拟键盘直接敲。
+### 对着小米说一句，让 Mac 上的 Codex CLI 做个 3D 灯塔
 
-也可以先在手机备忘录里把提示词写好并复制，切进远程桌面点一下输入框粘贴，再按电脑键盘面板里的回车就能发出去。
+前面我们体验了 Antigravity CLI，这次我从小米的 ToDesk 远程终端启动了 Mac 上的 Codex CLI。
 
-![](https://cdn.paicoding.com/stutymore/todesk-antigravity-24-phone-command-v-20261126185844-f9575b70.jpg)
+![](https://cdn.paicoding.com/stutymore/todesk-23b-phone-dictation-codex-20261201135951-75e01c4d.png)
 
-比如我审完第四章的像素风视频，觉得中间那段画得不够直观，就在手机上把下面这段要求贴进了 Mac 上原来那个 Antigravity 会话里。
+点一下终端的输入区，选「手机键盘」，再点微信输入法的麦克风。为了测清楚声音走的是哪条路径，我用 Mac 的系统朗读从扬声器念出了测试句，让小米的麦克风实际收音。输入法显示「语音转文字中」，下面这句话就出现在了 ToDesk 的虚拟输入框里：
+
+> 做一个可以拖动旋转的三维海岛灯塔网页，让灯光绕着小岛转
+
+很快，Codex 就完成了。打开它，切到「星夜」，先让灯光自己扫过海面，再拖动小岛换个角度。
+
+![](https://cdn.paicoding.com/stutymore/todesk-23c-codex-lighthouse-20261201140723-2b4dd357.gif)
+
+回到桌面远程控制，看完第四章，觉得中间那段不够直观，就用手机把这段意见贴回了原来的 Antigravity 会话。
 
 ```text
 先处理刚才的审片意见，把第四章的审查模型画得更直观。然后开始制作第五章，沿用调整后的画面风格。做好后在这里打开第五章预览。
@@ -138,33 +161,31 @@ Agent 跑着跑着，可能会停下来等你确认权限，可能会遇到报�
 
 ![](https://cdn.paicoding.com/stutymore/todesk-antigravity-07-queued-message-20261126185432-4a48629a.jpg)
 
-## 03、小窗盯进度与多屏隐私屏
+## 03、小窗盯进度
 
-AI Agent 跑长任务时，我们在手机上往往有两个需求。既想随时看看它做到了哪一步、有没有弹出权限确认或报错，又不想让全屏远程控制占满整个手机。
+AI Agent 跑长任务时，我们在手机上往往有多个需求。既想随时看看它做到了哪一步、有没有弹出权限确认或报错，又不想让全屏远程控制占满整个手机。
 
 ![](https://cdn.paicoding.com/stutymore/todesk-antigravity-13-floating-window-20261126185434-4518c161.png)
 
-这时候就可以把 ToDesk 切进手机系统自带的小窗模式，被控端电脑的画面会缩放成一个悬浮窗口，停在屏幕一角。
+这时候就可以把 ToDesk 切到小窗模式，被控端电脑的画面会缩放成一个悬浮窗口，停在屏幕一角。
 
-![](https://cdn.paicoding.com/stutymore/todesk-antigravity-27-xiaomi-floating-window-20261126190123-b1d3a1a0.jpg)
+![](https://cdn.paicoding.com/stutymore/todesk-antigravity-review-4b6c23f9a5834a0c438f2de2daab7760.jpg)
 
-你可以照常在手机上回微信、看飞书或者刷文档，抽空扫一眼角落的小窗，看 Agent 的任务是否还在执行就行了。
+你可以照常在手机上回微信、看飞书或者读书，抽空扫一眼角落的小窗，看 Agent 的任务是否还在执行就行了。
 
-一旦小窗里弹出需要人来确认的提示，比如确认一条危险命令、补一句提示词，点一下小窗切回全屏处理完，再回小窗。
+一旦小窗里弹出需要人来确认的提示，比如确认一条危险命令、补一句提示词，点一下小窗切回全屏处理完，再回小窗。如果有多台电脑在跑多个 Agent，也可以切着看。
 
-### 多屏、虚拟屏与隐私屏
+### 多终端与多屏
 
-Agent 时代，我们通常会外接一两块显示器，要么是双屏，要么是多屏。
+进入终端后，在手机上左右滑动顶部的标签栏，点一下，就能从 Codex CLI 切到 Antigravity CLI。想单独跑命令，点右上角的「＋」就能再开一个新的终端。
 
-展开 ToDesk 手机端的工具栏，点屏幕，可以在几块显示器之间一键切换。
+![](https://cdn.paicoding.com/stutymore/todesk-multi-terminal-fullscreen-20261201174315-7cbb6115.gif)
 
-![](https://cdn.paicoding.com/stutymore/todesk-antigravity-28-phone-display-and-mac-view-20261126190123-8399bf73.jpg)
+丝滑，继续丝滑。
 
-如果是用电脑控制电脑，还可以开启工具栏里的多屏幕显示窗口模式，把被控端的多块屏幕分别展开成独立窗口。
+更新到 `V5.4.1.0` 后，还可以点工具栏里的「应用」。这里既能选实体屏、虚拟屏，也能直接切到电脑上已经打开的应用。比如预览在副屏、终端在主屏，想看构建日志，点终端窗口就可以了。
 
-如果主机放在机房或者压根没接物理显示器，工具栏里还能扩展 `3` 个虚拟屏，分别放编辑器、终端和浏览器。
-
-如果主机放在开放的办公区，人出门了还在远程工作，又担心被别人看到屏幕上的密钥、业务数据或私人消息，可以在工具栏打开隐私屏，让被控端的物理屏幕显示遮挡壁纸；ToDesk 还提供了强隐私模式，支持远程关闭被控端的物理显示器。
+![](https://cdn.paicoding.com/stutymore/todesk-antigravity-review-17c0f8ddb144547f0c5d497e131a3456.png)
 
 ## 04、免密与二次验证
 
@@ -182,19 +203,15 @@ ToDesk 把便捷和安全拆成了几组开关，可以按需组合，入口在�
 
 ![](https://cdn.paicoding.com/stutymore/todesk-antigravity-20-same-account-devices-redacted-20261126193925-62b647c5.png)
 
-在被控端勾选允许同账号设备免密连接本设备，同时把允许连接的范围收紧为仅允许同账号连接，或者非同账号连接时需请求同意。这样自己的设备点一下就能直接进桌面，陌生设备就算拿到设备代码也连不进来。
+在被控电脑上打开「高级设置」，进「安全设置」。如果平时只有自己的手机要连，就把「控制本设备」设为「仅允许同账号连接」，再打开「允许同账号设备免密连接本设备」。下次从手机点这台电脑，就省了临时密码这一步。
+
+偶尔需要同事远程帮忙，可以选「非同账号连接时需请求同意」。
+
+![](https://img2024.cnblogs.com/blog/3457644/202509/3457644-20250926110010818-1859503297.png)
 
 如果还想让账号更安全一些，就在手机端 App 的安全中心把手机设为账号主设备，并在被控端开启二次验证保护。开启之后会多两道关卡，任何新设备登录账号都需要主设备实时授权，连接受保护的设备或改动安全设置，同样要经过主设备同意。
 
-![](https://cdn.paicoding.com/stutymore/todesk-antigravity-29-phone-security-approval-20261126190123-6f2b98e7.jpg)
-
-临时需要让同事协助排查的机器，可以把常用的控制端加进白名单，再把临时密码的更新频率设为每次远控后自动更新，并绑定微信接收异地登录和设备上线提醒。安全要求更高的主机，还可以勾选控制本设备需校验本机锁屏密码。
-
-至于离开工位久了电脑自动锁屏的问题，在远程控制悬浮球的安全菜单里启用远程解锁并录入锁屏密码，勾选自动解锁就行。
-
-下次连上处于锁屏状态的电脑时，会自动解锁进入桌面，省得在手机上反复输入密码。
-
-据了解，ToDesk 底层传输方面，画面、文件和剪贴板数据全程采用 SSL 与私有加密算法进行端到端加密，并已通过国家信息系统安全等级保护的三级认证与 ISO 安全体系认证。
+![](https://cdn.paicoding.com/stutymore/todesk-antigravity-review-20261201164811.png)
 
 ## 05、ToDesk为什么这么丝滑
 
@@ -226,25 +243,15 @@ ToDesk 客户端内置了智能压缩传输功能，在检测到碎片文件场�
 
 ![](https://cdn.paicoding.com/stutymore/todesk-antigravity-16-zstd-transfer-20261126185434-5e019a59.png)
 
-PC 端支持拖拽和复制粘贴互传，同一网络下可以走 P2P 传输；手机端也支持上传本地文件，以及从远程电脑下载 `mp4` 视频、文档和代码压缩包，省去了用网盘或微信文件传输助手中转的麻烦。
+用 macOS 或 Windows 电脑远程控制时，文件可以直接拖到另一端，也可以复制后粘贴。两台电脑在同一网络下，还可以走 P2P 传输。
+
+手机端也支持剪贴板复制。
+
+![](https://cdn.paicoding.com/stutymore/todesk-antigravity-review-bf73d1dfa455f332bd73b1893d36898b.jpg)
+
+要把渲染好的 MP4 带走，就在手机的远控工具栏点「互动」，进「文件传输」选「下载文件」。同一个入口也能把手机上的素材传回电脑。
 
 ![](https://cdn.paicoding.com/stutymore/todesk-antigravity-31-phone-file-transfer-20261126190123-4a0acc4b.jpg)
-
-### 麦克风映射
-
-手机上打字再方便，也没有直接口喷快。
-
-很多远控工具只做了基础的语音转文字，先在手机上听写，再把文字填进电脑的输入框。ToDesk 在这之外还做了麦克风映射。
-
-在远控悬浮球菜单里依次点开外接设备和麦克风映射并开启，被控电脑上会多出一个名为 `ToDesk Virtual Audio` 的虚拟音频输入设备。
-
-![](https://cdn.paicoding.com/stutymore/todesk-antigravity-17-virtual-microphone-20261126185437-f77cdb55.png)
-
-被控端所有需要麦克风的软件，无论是支持语音对话的桌面 Agent、语音输入工具，还是腾讯会议、钉钉，都能在音频设置里选中 `ToDesk Virtual Audio`。
-
-你对着手机或耳机口喷时，就会以音频流的形式传到被控电脑上。
-
-这项功能同样有系统限制，不过，目前仅支持被控端为 Windows 的设备，macOS 暂不支持。
 
 ## 06、配置清单
 
@@ -261,6 +268,8 @@ Agent 越来越强，我们的工作节奏也跟着变了。
 我们不再需要一直守在工位前盯着屏幕，但也不能把电脑扔在一边不管，总有那么几个时刻，需要看一眼画面、批准一下指令、解决一个卡点。
 
 把 ToDesk 按上面的方式配好，手机就成了主力电脑的遥控器，人走开了，桌面和正在干活的 Agent 依然在掌控之中。
+
+![](https://cdn.paicoding.com/stutymore/todesk-antigravity-review-0321056d377fc190cdfcfa30e6e6612f.png)
 
 很舒服。
 
