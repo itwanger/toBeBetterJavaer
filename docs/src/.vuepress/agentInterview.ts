@@ -714,6 +714,41 @@ export const agentInterviewMeta: Record<string, AgentInterviewMeta> = {
     "了解 DSH Go 的本地运行环境、远程模式和手机操作能力。",
     ["DSH Go", "DeepSeek Harness", "Android", "Agent"],
   ),
+  "grok-build": meta(
+    "Grok Build 的桌面端和终端版如何协作？", "Grok Build",
+    "从桌面编辑器到终端里的多 Agent 协作，了解 Grok Build 的工作方式与迁移入口。",
+    ["Grok Build", "Cursor", "Agent"],
+  ),
+  "modern-web-guidance-gemini-skill": meta(
+    "Modern Web Guidance 如何帮 Gemini 改进前端？", "Modern Web Guidance",
+    "对照同一条 Prompt 生成的页面，看看这套 Skill 如何影响布局、交互和浏览器兼容性。",
+    ["Modern Web Guidance", "Gemini", "Skill"],
+  ),
+  "reveric": meta(
+    "Reveric 怎样把小说改编成短剧？", "Reveric 创作工作台",
+    "从角色设定、剧本和分镜一路看到剪辑，了解 Reveric 如何在创作过程中复用已有设定。",
+    ["Reveric", "分镜", "短剧"],
+  ),
+  "freevideo": meta(
+    "FreeVideo 如何用 8 GB 显存运行 MiniMax H3？", "FreeVideo 本地视频生成",
+    "了解 FreeVideo 如何分配显存和内存，以及 Claude、Codex 如何调用本地视频引擎。",
+    ["FreeVideo", "MiniMax H3", "显存"],
+  ),
+  "magpie": meta(
+    "magpie 如何为多个 Agent 管理模型路由？", "magpie 模型路由",
+    "了解本地网关如何接入 Agent，以及切换账号时如何处理 Prompt 缓存和路由。",
+    ["magpie", "模型路由", "Prompt 缓存"],
+  ),
+  "prompt-injection-defense": meta(
+    "提示词注入攻击如何防范？", "Prompt 注入防护",
+    "以 DeepSeek Harness 为例，了解外部内容过滤、工具调用审查与凭据隔离。",
+    ["Prompt Injection", "DeepSeek Harness", "凭据隔离"],
+  ),
+  "llm-fine-tuning-methods": meta(
+    "大模型微调有哪些方案？LoRA 的原理是什么？", "大模型微调与 LoRA",
+    "比较全量微调、LoRA 和 QLoRA，说明可训练参数与显存开销的区别。",
+    ["LoRA", "QLoRA", "微调"],
+  ),
   "glm-5-4": meta(
     "GLM-5.4 的视觉能力在 ZCode 里怎么用？", "GLM-5.4 与 ZCode",
     "从设计稿、浏览器截图和 PDF 三个场景，看看 GLM-5.4 如何在 ZCode 中读取图像，以及它与 GLM-5.3 的区别。",
@@ -757,8 +792,13 @@ export const agentInterviewGroups: AgentInterviewGroup[] = [
     children: ["readme"],
   },
   {
-    text: "01 / 热点解读（30/100）",
+    text: "01 / 热点解读（35/100）",
     children: [
+      "grok-build",
+      "modern-web-guidance-gemini-skill",
+      "reveric",
+      "freevideo",
+      "magpie",
       "glm-5-4",
       "gemini-4-neon-riemann-hypothesis",
       "claude-riemann-hypothesis",
@@ -846,7 +886,6 @@ export const agentInterviewGroups: AgentInterviewGroup[] = [
       "how-to-give-agent-memory",
       "what-is-context-window",
       "why-llm-has-no-memory",
-      "what-is-prompt-engineering",
       "what-is-context-engineering",
       "context-window-limit",
       "agent-context-explosion",
@@ -869,13 +908,14 @@ export const agentInterviewGroups: AgentInterviewGroup[] = [
       "responses-api-vs-chat-completions",
       "api-cache-hit-miss",
       "what-is-moe",
-      "what-is-semantic-caching",
       "what-benchmarks-test",
+      "what-is-semantic-caching",
     ],
   },
   {
     text: "05 / 模型训练与微调",
     children: [
+      "llm-fine-tuning-methods",
       "how-llm-is-trained",
       "what-is-model-distillation",
       "what-is-reinforcement-learning",
@@ -904,7 +944,11 @@ export const agentInterviewGroups: AgentInterviewGroup[] = [
   },
   {
     text: "08 / Prompt 工程",
-    children: ["nine-prompting-techniques-for-better-llm"],
+    children: [
+      "prompt-injection-defense",
+      "nine-prompting-techniques-for-better-llm",
+      "what-is-prompt-engineering",
+    ],
   },
   {
     text: "09 / Harness 与 Skills",
@@ -936,6 +980,13 @@ export const agentInterviewGroups: AgentInterviewGroup[] = [
 ];
 
 const douyinVideoIds: Partial<Record<keyof typeof agentInterviewMeta, string>> = {
+  "grok-build": "7714647613995355446",
+  "modern-web-guidance-gemini-skill": "7714264591307459883",
+  "reveric": "7713934972385627435",
+  "freevideo": "7712789262055296299",
+  "prompt-injection-defense": "7712474537178221859",
+  "magpie": "7712047424080006426",
+  "llm-fine-tuning-methods": "7711660010148875583",
   "glm-5-4": "7711348161897336073",
   "gemini-4-neon-riemann-hypothesis": "7710966151303466274",
   "claude-riemann-hypothesis": "7710553065287421234",

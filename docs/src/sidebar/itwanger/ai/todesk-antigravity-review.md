@@ -1,5 +1,5 @@
 ---
-title: 手机遥控 WorkBuddy，丝滑。
+title: ToDesk 这个终端神器，让我可以在手机上无痛遥控 Antigravity CLI+桌面端
 shortTitle: ToDesk 远程操控 AI Agent 实战
 description: 深度拆解 ToDesk 在 AI Coding 与终端 Agent 场景下的高阶远程工作流，对比 SSH、Agent 自带 Remote Control 与全桌面远控的边界，覆盖远程终端、移动端快捷键、小窗盯进度、同账号免密与二次验证、ZeroSync 低延迟传输、ZSTD 碎文件压缩、终端语音输入及版本选型。
 keywords:
@@ -17,10 +17,6 @@ category:
 author: 沉默王二
 date: 2026-11-26
 ---
-
-标题 2：ToDesk 这个终端神器，让我可以在手机上无痛遥控 Gemini 桌面端
-
-
 
 大家好，我是二哥呀。
 
