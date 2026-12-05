@@ -18,11 +18,17 @@ Google＞Bing＞微信搜索＞百度搜索
 
 我个人一般是这样的一个排序规则，没有歧视啊（注意，真的没有「认真脸」）。
 
-## WildCard
+## WildCard（已停服失效提醒）
 
-可以通过这个卡来支付 GPT 4o 和 Claude 服务。
+> ⚠️ **状态提示（2026-12 实测）**：WildCard 虚拟卡服务已停止运营，当前 `bewildcard.com` 后端接口（`api.bewildcard.com`）返回 `HTTP 530`、帮助中心返回 `HTTP 404`，无法继续注册或开卡。
+
+原链接仅作历史存档：
 
 >[https://bewildcard.com/i/GPT211](https://bewildcard.com/i/GPT211)
+
+目前常见的合规替代路径包括：
+- 个人用户：通过美区 Apple ID + 官方礼品卡在 App Store 订阅，或使用支持免账号密码原号开通的第三方服务；
+- 国内企业/团队报销需求：可参考 [国内 ChatGPT/AI 订阅开票与报销自查指南](https://payforgpt.com/chatgpt-invoice-reimbursement)（含海外收据 vs 国内增值税发票口径差异说明）。
 
 ## 购买服务
 
