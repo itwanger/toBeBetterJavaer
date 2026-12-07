@@ -714,6 +714,26 @@ export const agentInterviewMeta: Record<string, AgentInterviewMeta> = {
     "了解 DSH Go 的本地运行环境、远程模式和手机操作能力。",
     ["DSH Go", "DeepSeek Harness", "Android", "Agent"],
   ),
+  "orca": meta(
+    "Orca 如何在一个工作台里管理多个 Agent？", "Orca",
+    "在同一个项目里切换 Codex、Claude Code 和 DeepSeek Harness，查看各自的终端、任务和代码改动。",
+    ["Orca", "Codex", "DeepSeek Harness"],
+  ),
+  "qwen4-35b-a3b": meta(
+    "Qwen4-35B-A3B 在本地运行需要多少显存？", "Qwen4-35B-A3B",
+    "从每个 Token 激活的参数量讲起，对照量化精度、显存占用和推理速度，了解本地部署的选择。",
+    ["Qwen4-35B-A3B", "MoE", "本地部署"],
+  ),
+  "minimax-m4": meta(
+    "MiniMax M4 如何处理长上下文和多模态任务？", "MiniMax M4",
+    "从模型操作浏览器和游戏的实测出发，结合技术报告看 MiniMax M4 如何管理 KV Cache、训练专家模型。",
+    ["MiniMax M4", "KV Cache", "多模态"],
+  ),
+  "stickman-video-director": meta(
+    "Stickman Video Director 如何把脚本做成视频？", "Stickman Video Director",
+    "在 DeepSeek Harness 中安装 Skill，选择画风和渲染引擎，看一段脚本怎样变成火柴人短片。",
+    ["Stickman Video Director", "Skill", "DeepSeek Harness"],
+  ),
   "grok-build": meta(
     "Grok Build 的桌面端和终端版如何协作？", "Grok Build",
     "从桌面编辑器到终端里的多 Agent 协作，了解 Grok Build 的工作方式与迁移入口。",
@@ -792,8 +812,12 @@ export const agentInterviewGroups: AgentInterviewGroup[] = [
     children: ["readme"],
   },
   {
-    text: "01 / 热点解读（35/100）",
+    text: "01 / 热点解读（39/100）",
     children: [
+      "orca",
+      "qwen4-35b-a3b",
+      "minimax-m4",
+      "stickman-video-director",
       "grok-build",
       "modern-web-guidance-gemini-skill",
       "reveric",
@@ -980,6 +1004,10 @@ export const agentInterviewGroups: AgentInterviewGroup[] = [
 ];
 
 const douyinVideoIds: Partial<Record<keyof typeof agentInterviewMeta, string>> = {
+  "orca": "7716501870054821158",
+  "qwen4-35b-a3b": "7715759387758890266",
+  "minimax-m4": "7715365366083456297",
+  "stickman-video-director": "7715020296218070281",
   "grok-build": "7714647613995355446",
   "modern-web-guidance-gemini-skill": "7714264591307459883",
   "reveric": "7713934972385627435",
