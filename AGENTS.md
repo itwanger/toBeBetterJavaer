@@ -32,7 +32,7 @@
 - 模型名称和版本以写作当天的官方信息为准；和旧版本对比时注明是哪一代
 
 ## 工作流
-- 配图：wanger-hand-drawn-image，指定像素风时用 wanger-pixel-image
+- 配图：用 wanger-pixel-image
 - 视频：wanger-pixel-remotion；产物只放进视频项目目录，不写到仓库根目录
 - 知识星球、题库同步、视频链接同步：用对应的 zsxq-*、feishu-question-bank-sync、video-sync Skill
 - 实战项目教程：使用全局 `wanger-project-tutorial` Skill，成稿放 `materials/<项目名>/`，动笔前先跨仓库读取对应项目源码与规范文档
