@@ -1,5 +1,5 @@
 ---
-title: Gemini 4 Neon+Antigravity，干活真猛啊。
+title: Gemini 桌面版，干活有点猛啊。
 shortTitle: Gemini 4 Neon + Antigravity 高阶用法
 description: 深度拆解 Gemini 4 Neon 搭配 Google Antigravity（agy）的底层机制与高阶实战用法，覆盖 /swarm 工作区隔离与频道协作、v2.33.0 原生 SSH 与三种远程架构对比、/run-workflow 的 Python 编排原语、/btw 旁路只读上下文、/grill-me 反问锁方案、/generative_ui 沙箱互动组件，以及叠用 /boost 与 /learn 的完整工程工作流。
 keywords:
