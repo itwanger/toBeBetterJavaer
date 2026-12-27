@@ -3066,7 +3066,9 @@ Spring 定义了七种事务传播行为，其中 REQUIRED 是默认的传播行
 
 当然，还有一些特殊情况。比如，我们希望记录一些操作日志，但不想因为主业务失败导致日志回滚。这时候 REQUIRES_NEW 就派上用场了。它不管当前有没有事务，都重新开启一个全新的、独立的事务来执行。这样，日志保存的事务和主业务的事务就互不干扰，即使主业务失败回滚，日志也能妥妥地保存下来。
 
-另外，还有像 SUPPORTS、 NOT_SUPPORTED 这些。SUPPORTS 比较佛系，有事务就用，没事务就不用，适合一些不重要的更新操作。而 NOT_SUPPORTED 则更干脆，它会把当前的事务挂起，以非事务的方式去执行。比如说我们的事务里需要调用一个第三方的、响应很慢的接口，如果这个调用也包含在事务里，就会长时间占用数据库连接。把它用 NOT_SUPPORTED 包起来，就可以避免这个问题。
+SUPPORTS 就比较佛系了，有事务就加入，没事务就直接执行。MANDATORY 则要求调用方必须有事务，没有就抛异常。
+
+那如果方法 B 要在没有事务的情况下执行呢？可以用 NOT_SUPPORTED。比如下面这个调用第三方接口的方法，如果 A 有事务，Spring 会先挂起 A 的事务，等 B 执行完再恢复。如果 A 没有事务，B 就直接执行。
 
 ```java
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
@@ -3074,6 +3076,8 @@ public void callExternalApi() {
     // 调用第三方接口
 }
 ```
+
+换成 NEVER 会怎么样？如果 A 没有事务，B 照常执行。如果 A 有事务，Spring 就会抛出 `IllegalTransactionStateException`，连 B 的方法体都不会执行。
 
 最后还有一个比较特殊的 NESTED，嵌套事务。它有点像 REQUIRES_NEW，但又不完全一样。NESTED 是父事务的一个子事务，父事务回滚，它肯定也得回滚。但它自己回滚，却不会影响到父事务。这个特性在处理一些批量操作，希望能部分回滚的场景下特别有用。不过它需要数据库支持 Savepoint 功能，MySQL 就支持。
 
