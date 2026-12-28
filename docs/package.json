@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "docs:build": "node scripts/gen-llms-txt.mjs && node scripts/gen-paicoding-canonical.mjs && vuepress-vite build src && node scripts/push-baidu.mjs",
+    "docs:build": "node scripts/gen-llms-txt.mjs && node scripts/gen-paicoding-canonical.mjs && vuepress-vite build src && node scripts/check-article-exclusions.mjs && node scripts/push-baidu.mjs",
     "baidu:push": "node scripts/push-baidu.mjs",
     "docs:deploy": "bash scripts/deploy-javabetter.sh",
     "docs:clean-dev": "vuepress-vite dev src --clean-cache",

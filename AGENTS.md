@@ -22,6 +22,7 @@
 
 ## 目录
 - `docs/src/sidebar/itwanger/ai/`：长文，文件名用小写字母加连字符，如 `qwen4-max-review.md`
+- 从 2026-12-25 起，javabetter.cn 保留原有文章、链接和导航，以 `docs/scripts/javabetter-ai-archive.json` 为已上线清单，勿将新稿或尚未上线的旧稿加入该站。只在用户明确确认发布具体稿件后，用 `paicoding-article-publish` 同步到 paicoding.com。预检不上传，不改原稿。此约定不涉及独立的 `docs/src/ai/` 题库。
 - `sucai.md`（仓库根目录，不进 git）：当前文章的素材和开头，动笔前可以先读一下
 - `docs/src/ai/` 是软链接，指向独立仓库 itwanger/ai-better，提交时用 `git -C docs/src/ai`
 - 改了 `docs/src/ai/video/readme.md` 后运行 `node docs/src/ai/scripts/gen-readme.mjs`，生成结果和 readme 一起提交
@@ -34,6 +35,6 @@
 
 ## 工作流
 - 配图：用 wanger-pixel-image
-- 视频：wanger-pixel-remotion；产物只放进视频项目目录，不写到仓库根目录
+- 视频产物只放进视频项目目录，不写到仓库根目录
 - 题库同步、视频链接同步：用对应的 feishu-question-bank-sync、video-sync Skill
 - 实战项目教程：使用全局 `wanger-project-tutorial` Skill，成稿放 `materials/<项目名>/`，动笔前先跨仓库读取对应项目源码与规范文档

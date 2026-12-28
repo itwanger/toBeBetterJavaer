@@ -1,4 +1,5 @@
 import { defineUserConfig } from "vuepress";
+import archivedArticles from "../../scripts/javabetter-ai-archive.json";
 
 import { agentInterviewPlugin } from "./agentInterview.js";
 import theme from "./theme.js";
@@ -11,7 +12,12 @@ export default defineUserConfig({
 
   // ai 是指向 ai-better 仓库的软链接；ai/script 是 Remotion 视频工程目录，里面的 OUTLINE/article/script 和嵌套 node_modules 不是站点页面
   // ai/sucai.md 是选题素材，不公开
-  pagePatterns: ["**/*.md", "!.vuepress", "!**/node_modules/**", "!ai/script/**", "!ai/sucai.md"],
+  // 2026-12-25 起只保留 javabetter.cn 已上线的旧页。globby 先排除整个目录，再显式加入存量文件。
+  pagePatterns: [
+    "**/*.md", "!.vuepress", "!**/node_modules/**", "!ai/script/**", "!ai/sucai.md",
+    "!sidebar/itwanger/ai/**",
+    ...archivedArticles.map((file) => `sidebar/itwanger/ai/${file}`),
+  ],
 
   // ai/README.md 同时是 ai-better 仓库的 GitHub 首页，不能写 frontmatter（GitHub 会渲染成表格），标题等元信息在这里补
   extendsPageOptions: (options) => {

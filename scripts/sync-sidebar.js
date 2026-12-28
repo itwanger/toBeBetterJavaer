@@ -6,14 +6,6 @@ const path = require("path");
 const ROOT_DIR = path.resolve(__dirname, "..");
 const DEFAULT_SIDEBAR = path.join(ROOT_DIR, "docs", "src", ".vuepress", "sidebar.ts");
 
-const DEFAULT_TARGETS = [
-  {
-    route: "/sidebar/itwanger/ai/",
-    dir: "docs/src/sidebar/itwanger/ai",
-    fallbackGroup: "其他",
-  },
-];
-
 function printHelp() {
   console.log(`Usage:
   npm run sidebar:check
@@ -24,14 +16,13 @@ Options:
   --write                 Rewrite sidebar.ts. Default is dry-run only.
   --check                 Exit with code 1 if sidebar.ts is out of sync.
   --sidebar <path>        Sidebar file. Default: docs/src/.vuepress/sidebar.ts
-  --route <route>         Route to sync, for example /sidebar/itwanger/ai/
+  --route <route>         Route to sync, for example /sidebar/itwanger/paicli/
   --dir <path>            Markdown directory for --route.
   --fallback <text>       Group text for new files. Default: 其他
   --verbose               Print unchanged targets too.
   --help                  Show this help.
 
-Without --route/--dir, the script syncs the built-in targets:
-${DEFAULT_TARGETS.map((target) => `  - ${target.route} <= ${target.dir}`).join("\n")}
+The archived AI sidebar is checked by default. Pass --route and --dir to sync other sections.
 `);
 }
 
@@ -107,19 +98,6 @@ function normalizeRoute(route) {
   return route;
 }
 
-function createTargets(options) {
-  if (options.route) {
-    return [
-      {
-        route: options.route,
-        dir: options.dir,
-        fallbackGroup: options.fallbackGroup,
-      },
-    ];
-  }
-  return DEFAULT_TARGETS;
-}
-
 function main() {
   try {
     const options = parseArgs(process.argv.slice(2));
@@ -132,22 +110,25 @@ function main() {
       throw new Error(`Sidebar file not found: ${options.sidebar}`);
     }
 
-    let source = fs.readFileSync(options.sidebar, "utf8");
-    const originalSource = source;
-    const reports = [];
-
-    for (const target of createTargets(options)) {
-      const result = syncTarget(source, target);
-      source = result.source;
-      reports.push(result.report);
-    }
-
-    const changed = source !== originalSource;
-    for (const report of reports) {
-      if (options.verbose || report.added.length > 0 || report.removed.length > 0 || report.warnings.length > 0) {
-        printReport(report);
+    const originalSource = fs.readFileSync(options.sidebar, "utf8");
+    const articleDir = path.join(ROOT_DIR, "docs/src/sidebar/itwanger/ai");
+    const dir = options.dir && path.resolve(ROOT_DIR, options.dir);
+    if (!options.route || options.route.startsWith("/sidebar/itwanger/ai/") ||
+        dir === articleDir || dir.startsWith(articleDir + path.sep)) {
+      // 旧栏目是手工挑选的文章，只校验已有引用，禁止把目录下所有新稿补入侧栏。
+      const archive = new Set(require("../docs/scripts/javabetter-ai-archive.json"));
+      const range = findRouteArray(originalSource, "/sidebar/itwanger/ai/");
+      if (!range) throw new Error("缺少 AI 旧文侧栏");
+      const refs = collectRefs(originalSource.slice(range.start, range.end + 1));
+      for (const { slug } of refs) {
+        if (!archive.has(slug + ".md")) throw new Error(`侧栏出现未发布的 AI 文章: ${slug}`);
       }
+      console.log("AI 旧文侧栏已保留，新稿不会自动加入。");
+      return;
     }
+    const { source, report } = syncTarget(originalSource, options);
+    const changed = source !== originalSource;
+    if (options.verbose || changed || report.warnings.length) printReport(report);
 
     if (options.write && changed) {
       fs.writeFileSync(options.sidebar, source);

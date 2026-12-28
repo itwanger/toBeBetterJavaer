@@ -14,6 +14,7 @@ import { dirname, resolve, join } from "node:path";
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const SRC = resolve(SCRIPT_DIR, "../src");
 const OUT = resolve(SRC, ".vuepress/public/llms.txt");
+const archivedArticles = new Set(JSON.parse(readFileSync(resolve(SCRIPT_DIR, "javabetter-ai-archive.json"), "utf8")));
 const HOST = "https://javabetter.cn";
 
 // 各分区：dir 相对 docs/src；limit 控制条数（按 frontmatter date 倒序，无 date 用文件修改时间）
@@ -68,6 +69,7 @@ function collect(dirRel, limit) {
   if (!existsSync(dir)) return [];
   const items = [];
   for (const name of readdirSync(dir)) {
+    if (dirRel === "sidebar/itwanger/ai" && !archivedArticles.has(name)) continue;
     if (!name.endsWith(".md") || /^(README|index)\.md$/i.test(name)) continue;
     const path = join(dir, name);
     if (statSync(path).isDirectory()) continue;

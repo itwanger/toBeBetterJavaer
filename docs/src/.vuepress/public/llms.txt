@@ -146,7 +146,16 @@
 
 > AI Coding 工具实测、Agent 开发、Skills 配置、大模型评测与面试题，一手实践经验。
 
-- [字节Agent面试9问](https://javabetter.cn/sidebar/itwanger/ai/agent-mianshi-zijie-compiler copy.html)：字节 AI 岗 9 道面试题全解，RAG 混合检索的相关性怎么算、BM25 关键词打分、RRF 融合与 rerank 精排的分数值域，以及 AI 编译器岗位的工作内容、CPU 与 GPU 架构区别、GPU 存储层级、LLVM 与 MLIR、主流 AI/GPU DSL。
+- [Grok bot 深度实测](https://javabetter.cn/sidebar/itwanger/ai/grok-bot-review.html)：Grok bot 深度实测与高阶玩法教程。拆解 xAI 持久化云电脑与多子 Bot 矩阵，手把手教你配置热点情报与改稿答疑 Bot，并在云主机中调用 Codex、安装 Pi Agent 接入 DeepSeek API Key 省下干活 Token。
+- [Magpie 实测与教程](https://javabetter.cn/sidebar/itwanger/ai/magpie-review.html)：Magpie 是开源的本机 AI 编码工具模型管理器与多协议网关，GitHub 已获 22.7k Star。本文实测用 Magpie 统一接管 Claude Code 与 Codex，拆解多账号智能路由、会话缓存保护、替身模型分流、死循环截断与套餐窗口预热机制。
+- [星火X2.6与AStudio实测](https://javabetter.cn/sidebar/itwanger/ai/spark-x2-6-review.html)：科大讯飞版 Codex，干活真猛啊。星火X2.6 实测，远超预期！
+- [字节Agent面试5问](https://javabetter.cn/sidebar/itwanger/ai/zijie-agent-graph-state-routing-mianshi.html)：字节火山方舟研发员工分享三年晋升涨薪与绩效体会，深入拆解5道生产级AI Agent面试真题，涵盖多类别流程路由准确性与逻辑控制、Graph状态图与动态DAG实现、跨请求长流程状态流转与撤销回滚、运行状态分级存储以及AI Coding工程实践。
+- [携程Agent面试5问](https://javabetter.cn/sidebar/itwanger/ai/xiecheng-agent-tool-context-permission-mianshi.html)：携程员工分享十点上班、七八点下班、每周一天居家办公与爽用AI编程工具的WLB体验，深入拆解5道生产级AI Agent面试真题，涵盖多原子能力编排、短期对话上下文保留、历史上下文治理、压缩触发阈值与写操作权限控制。
+- [豆包工作备课实测](https://javabetter.cn/sidebar/itwanger/ai/doubao-work-lesson-prep.html)：豆包工作实测，从一份洛阳理工AI实训开班稿出发，用PPT Skill生成15页杂志风课件，自动编排两天16节课排课表，并通过one-minute-remotion Skill完成RRF一分钟科普视频的文稿、配音、分镜与Remotion动画预览。
+- [xiaom Agent面试5问](https://javabetter.cn/sidebar/itwanger/ai/xiaomi-agent-eval-memory-kvcache-mianshi.html)：xiaom员工分享15升16职级晋升体感，深入拆解5道生产级AI Agent工程面试题，涵盖代码生成质量评估与自动化评测、代码审查Agent防漏检设计、RAG与长上下文互补架构、长短期记忆治理及KV Cache推理加速原理。
+- [京东Agent面试5问](https://javabetter.cn/sidebar/itwanger/ai/jingdong-codex-agent-mianshi.html)：京东员工用 Codex 帮同事修电脑看到辞职信与 offer 引发热议，深入拆解 5 道生产级 Agent 工程面试题，涵盖长上下文与 MCP 子进程治理、多租户与沙箱资源划分、千级并发沙箱调度、服务重启状态恢复与长周期行为漂移纠正。
+- [蚂蚁RAG与Agent面试5问](https://javabetter.cn/sidebar/itwanger/ai/paismart-agent-intent-hallucination-mianshi.html)：蚂蚁员工吐槽应届生离了 AI 不会写代码，围绕派聪明企业级 RAG 与问答 Agent 的 5 道面试题，深入拆解负向反馈修正与评测回归、ReAct 意图识别与强制检索白名单、单次多意图并行与分步调用、以及三阶段幻觉治理。
+- [AI编译器与GPU面试5问](https://javabetter.cn/sidebar/itwanger/ai/agent-mianshi-zijie-bianyiqi.html)：AI 编译器与 GPU 架构 5 道硬核面试题全解：AI 编译器岗位工作内容与字节 ByteIR/Flux/Triton-distributed、CPU 与 GPU 架构区别、GPU 存储层级与 TMA/线程块簇/张量内存、LLVM 与 MLIR 渐进式降级、主流 AI/GPU DSL 与昇腾寒武纪国产算子生态。
 - [字节RAG面试4问](https://javabetter.cn/sidebar/itwanger/ai/agent-mianshi-zijie-compiler.html)：字节 AI 岗 4 道 RAG 面试题全解，混合检索为什么要两路召回、相关性分数怎么算、BM25 的三个因子与中文分词、RRF 倒数排名融合与 rerank 精排的分工，以及三种降级模式下分数的值域和阈值怎么定。
 - [豆包工作无限画布](https://javabetter.cn/sidebar/itwanger/ai/doubao-work-canvas.html)：豆包工作无限画布实测，从一张宣传海报到 Logo 替换、分图层微调、横版延展，再到用 Remotion Skill 生成宣传视频，附完整提示词
 - [派聪明RAG测评集实战](https://javabetter.cn/sidebar/itwanger/ai/paismart-rag-eval-set.html)：派聪明 RAG 测评集实战拆解，从 50 道题怎么出、Recall@K 和 MRR 怎么算，到重排序阈值调参、分块级标注和 LLM 评委人工校准，附真实评测数据和面试答法。
@@ -197,15 +206,6 @@
 - [携程Agent面试14问](https://javabetter.cn/sidebar/itwanger/ai/agent-mianshi-xiecheng.html)：携程员工爆料4年月薪3万没涨薪但满足，14道Coding Agent面试题全解：Prompt组装、上下文三层压缩、Tool与Skill区别、多Agent编排、Plan设计，附源码级回答。
 - [小米Agent面试12问](https://javabetter.cn/sidebar/itwanger/ai/agent-mianshi-xiaomi.html)：小米员工爆料 AI 成为核心产出，12 道 Agent 工程面试题全解：架构选型、上下文工程、查询改写、并行意图识别、Skills 设计、效果评估、Badcase 定位，附 TUI 设计和 Self-Attention 场景题。
 - [生产级Agent设计12问](https://javabetter.cn/sidebar/itwanger/ai/agent-mianshi-shengchanji.html)：从上下文压缩到记忆管理，从 Token 排查到 Skill 渐进式披露，12 道生产级 Agent 工程设计面试题全解，附 PaiCLI 源码级工程细节和智能客服场景题设计思路。
-- [腾讯Agent岗两轮15问](https://javabetter.cn/sidebar/itwanger/ai/agent-mianshi-tengxun-2.html)：腾讯 Agent 岗真实面经两轮 15 问全解：一面 RL 训练侧（SFT、reward hacking、PPO、GRPO），二面 Agent 工程侧（长文本、上下文记忆、harness、Skill 分层），逐题给出实现级答案。
-- [腾讯Agent面试7问](https://javabetter.cn/sidebar/itwanger/ai/agent-mianshi-tengxun.html)：鹅厂 AI 岗真实面经 7 问全解：LLM 与 Agent 的区别、ReAct 执行流程、Agent 框架模块设计、MCP 与 tool、三层记忆系统、Skill 渐进式披露、输出质量保障，附面试官的学习建议清单。
-- [Agent面试连环11问](https://javabetter.cn/sidebar/itwanger/ai/agent-mianshi-kangya.html)：Agent 面试连环拷问 11 问全解：三层记忆架构、文件事实源、Function Calling、MCP、上下文压缩、多 Agent 协作与状态传递，全部从真实项目的实现层给出答案。
-- [Agent面试拷问](https://javabetter.cn/sidebar/itwanger/ai/agent-mianshi-paicli.html)：拼多多 Agent 岗面经 16 问全解，从推荐系统聊到三层记忆架构、工具调用、MCP 协议、上下文压缩、RAG 检索、多 Agent 协作。
-- [Agent面试12问](https://javabetter.cn/sidebar/itwanger/ai/paicli-agent-mianshi.html)：腾讯Agent开发面试12道硬核问题全解，结合PaiCLI源码讲解SubAgent编排、Skill分层、记忆系统、上下文压缩等Agent工程化核心技术。
-- [Claude Code 爽用 Qwen3.6 阿里版Claude Code发布，夯爆了。阿里版Claude Code发布，爽用 Qwen3.6。阿里版Claude Code发布，Token 不限量。阿里版Claude Code发布，爽用 Qwen 不限量。](https://javabetter.cn/sidebar/itwanger/ai/claude-code-qwen36-maas.html)：手把手教你在 Claude Code 中接入讯飞星辰 MaaS 平台的 Qwen3.6 模型，6 折定价加阶梯返利，企业级调用量越多越划算。
-- [DeepSeek大模型面试17问](https://javabetter.cn/sidebar/itwanger/ai/deepseek-ipo-llm-17.html)：DeepSeek启动IPO筹备估值710亿美元，17道大模型核心面试题全解，覆盖Transformer、Attention、MoE、KV Cache、RLHF等高频考点。
-- [Kaku 终端评测](https://javabetter.cn/sidebar/itwanger/ai/kaku-terminal-review.html)：Kaku 是 Pake 作者 tw93 开源的 AI 终端，基于 WezTerm 深度定制，内置命令修复、自然语言转命令和 AI 聊天面板。实测安装配置，并用同一个提示词让 Fable 5 和 GPT-5.6 分屏对决生成千里江山图。
-- [GPT-5.6 实测](https://javabetter.cn/sidebar/itwanger/ai/gpt-5-6-review.html)：从生图、编码、文本、站点四个真实工作场景实测 GPT-5.6，三只手的 bug、改一个问题几小时的速度、接入知识库的文本表现，数据说话，公平评价。
 
 ## 开发工具
 

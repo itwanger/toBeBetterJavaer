@@ -27,6 +27,11 @@ function walk(dir) {
   if (!existsSync(dir)) return out;
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
+    if (p === resolve(SRC, "sidebar/itwanger/ai")) {
+      const archived = JSON.parse(readFileSync(resolve(SCRIPT_DIR, "javabetter-ai-archive.json"), "utf8"));
+      out.push(...archived.filter((f) => !/^(README|index)\.md$/i.test(f)).map((f) => join(p, f)));
+      continue;
+    }
     if (statSync(p).isDirectory()) out.push(...walk(p));
     else if (name.endsWith(".md") && !/^(README|index)\.md$/i.test(name)) out.push(p);
   }
