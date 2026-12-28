@@ -55,5 +55,10 @@ __pycache__/
 /neo-brutalism.html
 /materials
 /sucai.md
+/tmp-mira-shots/
+/docs/src/sidebar/itwanger/ai/*.md.bak-*
+/docs/src/sidebar/itwanger/ai/assets/moss-tts-review/
+/docs/src/.vuepress/public/assets/moss-tts-review/
+/docs/src/.vuepress/public/sidebar/itwanger/ai/assets/moss-tts-review/
 /docs/src/sidebar/itwanger/ai/assets/todesk-antigravity-review
 /docs/src/.vuepress/public/sidebar/itwanger/ai/assets/todesk-antigravity-review
